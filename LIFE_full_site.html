@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LIFE – Learning Institution for Flourishing & Emergence</title>
+  <meta name="description" content="LIFE is a living curriculum of reflection, embodiment, and emergence (Starting Jan 2026): free monthly webinars, one-day workshops, deep mini-labs, and ongoing reflective circles." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%232aa198'/%3E%3Cstop offset='100%25' stop-color='%23bff5e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect rx='8' ry='8' width='32' height='32' fill='url(%23g)'/%3E%3Cpath d='M8 18c6-1 8-6 8-10 0 6 3 9 8 10-5 1-8 4-8 6 0-2-3-5-8-6z' fill='%230f2a2a' opacity='.85'/%3E%3C/svg%3E"/>
+  <style>
+    :root{
+      --ink:#0f2a2a; --teal:#1f8a70; --cream:#fffaf3; --sage:#e6f2ef; --muted:#5b6b6b;
+      --orange:#e68a37; --green:#2f9e44; --purple:#7b5ea7; --tealBand:#2aa198;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;background:linear-gradient(160deg,#dff3ee 0%, #f7fbf6 45%, #fffaf3 100%); color:var(--ink);} 
+    body{font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height:1.6}
+    h1,h2,h3{font-family:"Libre Baskerville", Georgia, serif; line-height:1.25; margin:0 0 .5rem}
+    h1{font-size:clamp(2rem,2.4rem,3rem)}
+    h2{font-size:clamp(1.4rem,1.8rem,2rem)}
+    h3{font-size:1.1rem; letter-spacing:.2px}
+    p{margin:.4rem 0 1rem}
+    a{color:var(--teal); text-decoration:none}
+    a.button{display:inline-block; background:var(--ink); color:white; padding:.85rem 1.1rem; border-radius:12px; font-weight:600}
+    a.button:hover{opacity:.92}
+    .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+    header.nav{position:sticky; top:0; backdrop-filter:saturate(180%) blur(6px); background:rgba(255,255,255,.55); border-bottom:1px solid rgba(15,42,42,.06); z-index:50}
+    .nav-inner{display:flex; align-items:center; justify-content:space-between; padding:.7rem 0}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800}
+    .brand-mark-svg{width:28px; height:28px; box-shadow:0 6px 18px rgba(42,161,152,.25); border-radius:10px;}
+    .nav a{font-weight:600; color:var(--ink)}
+    .nav-links{display:flex; gap:1rem; align-items:center}
+    .hero{padding:64px 0 36px}
+    .lead{max-width:880px}
+    .tag{display:inline-block; background:var(--sage); color:var(--ink); padding:.35rem .6rem; border-radius:999px; font-weight:700; letter-spacing:.3px; font-size:.8rem}
+    .sub{color:var(--muted)}
+    .bands{margin:24px 0; display:grid; gap:8px}
+    .band{display:flex; align-items:center; gap:10px}
+    .dot{width:12px; height:12px; border-radius:50%}
+    .dot.green{background:var(--green)}
+    .dot.orange{background:var(--orange)}
+    .dot.purple{background:var(--purple)}
+    .dot.teal{background:var(--tealBand)}
+    .grid{display:grid; gap:18px}
+    @media(min-width:880px){.grid.cols-3{grid-template-columns:repeat(3, 1fr)}}
+    .card{background:#ffffffd9; border:1px solid rgba(15,42,42,.06); border-radius:16px; padding:18px; box-shadow:0 8px 28px rgba(15,42,42,.06)}
+    .kicker{font-weight:800; letter-spacing:.3px; font-size:.8rem; text-transform:uppercase; color:var(--muted)}
+    .list{padding-left:1.1rem}
+    .list li{margin:.25rem 0}
+    .divider{height:1px; background:rgba(15,42,42,.08); margin:24px 0}
+    .panel{background:#ffffffc2; border:1px solid rgba(15,42,42,.06); border-radius:16px; padding:18px}
+    .footer{padding:36px 0; color:#335b5b}
+
+    /* Modal styles */
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:100}
+    .modal[aria-hidden="false"]{display:flex}
+    .modal-backdrop{position:absolute; inset:0; background:rgba(15,42,42,.45); backdrop-filter:blur(2px)}
+    .modal-dialog{position:relative; background:#fff; border-radius:16px; max-width:560px; width:min(92vw,560px); padding:22px 20px 18px; border:1px solid rgba(15,42,42,.08); box-shadow:0 24px 60px rgba(15,42,42,.25)}
+    .modal-close{position:absolute; top:6px; right:10px; background:transparent; border:0; font-size:24px; line-height:1; cursor:pointer; color:var(--muted)}
+  </style>
+</head>
+<body>
+  <!-- Top Nav -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <div class="brand"><svg class="brand-mark-svg" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2aa198"/><stop offset="100%" stop-color="#bff5e8"/></linearGradient></defs><rect rx="8" ry="8" width="32" height="32" fill="url(#g)"/><path d="M8 18c6-1 8-6 8-10 0 6 3 9 8 10-5 1-8 4-8 6 0-2-3-5-8-6z" fill="#0f2a2a" opacity=".85"/></svg> <span>LIFE</span></div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#join">Join</a>
+        <a href="#journal">Reflections</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap">
+      <span class="tag">Starting Jan 2026 · India · Virtual + In-person</span>
+      <h1 style="margin-top:10px">LIFE — Learning Institution for Flourishing & Emergence</h1>
+      <p class="lead sub">In an age crowded with self-improvement, LIFE is an invitation to <strong>co-becoming</strong> — where inner work meets the collective pulse, and learning itself becomes a shared act of awareness.</p>
+      <div class="bands" aria-label="Legend">
+        <div class="band"><span class="dot green"></span><span>Short Webinars (free · monthly)</span></div>
+        <div class="band"><span class="dot orange"></span><span>One-Day Workshops (paid · in-person)</span></div>
+        <div class="band"><span class="dot purple"></span><span>Micro / Mini-Labs (2–3 days)</span></div>
+        <div class="band"><span class="dot teal"></span><span>Ongoing Circles (virtual · year-long)</span></div>
+      </div>
+      <div class="cta" style="margin-top:12px; display:flex; gap:12px; flex-wrap:wrap">
+        <a class="button" href="mailto:vistasconsultingindia@gmail.com?subject=RSVP%20-%20LIFE%20Launch&body=Name%3A%0AOrganisation%3A%0APhone%3A%0AInterested%20in%3A%20Webinars%20%7C%20Workshops%20%7C%20Labs%20%7C%20Circles%0A">RSVP via Email</a>
+        <a class="button" style="background:transparent; color:var(--ink); border:1px solid rgba(15,42,42,.2)" href="#programs">Explore Programs</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- About -->
+  <section id="about" class="wrap" style="padding:12px 0 8px">
+    <div class="grid cols-3">
+      <div class="card">
+        <div class="kicker">Why LIFE</div>
+        <h2>Learning in the field between us</h2>
+        <p>LIFE is a field for collective learning — a quiet, rigorous space to slow down, notice, and make meaning together. We draw from systems psychodynamics, adult development, and psychoanalytic inquiry to cultivate presence, coherence, and possibility.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Edge</div>
+        <h2>From self-help to shared awareness</h2>
+        <p>Instead of adding more to do, LIFE deepens how we see. Not another upgrade to the <em>self</em>, but a turn toward the <em>between</em> — the relational field where insight, responsibility, and change become real.</p>
+      </div>
+      <div class="card">
+        <div class="kicker">Voice</div>
+        <h2>Reflective · Embodied · Emergent</h2>
+        <p>Expect calm clarity, clean lines, and conversation that honors complexity. We meet with humility, hold boundaries with care, and work at the pace of awareness.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Programs -->
+  <section id="programs" class="wrap" style="padding:8px 0 24px">
+    <h2>Programs · Starting Jan 2026</h2>
+    <p class="sub">Four pathways that interweave across the arc.</p>
+
+    <div class="grid cols-3" style="margin-top:10px">
+      <!-- Webinars -->
+      <article class="card">
+        <div class="kicker" style="color:var(--green)">Short Webinars</div>
+        <h3>Free · 90–120 mins · Monthly</h3>
+        <ul class="list">
+          <li><strong>Jan</strong> — The Good Boy Syndrome: Indian Men & Masculinity</li>
+          <li><strong>Feb</strong> — Boundaries & Freedom</li>
+          <li><strong>Mar</strong> — Peering into the Unconscious</li>
+          <li><strong>Apr</strong> — When Good Boys Lead</li>
+          <li><strong>May</strong> — Muhaavra Meets Metaphor</li>
+        </ul>
+      </article>
+
+      <!-- Workshops -->
+      <article class="card">
+        <div class="kicker" style="color:var(--orange)">One-Day Workshops</div>
+        <h3>Paid · In-person · Every 2–3 months</h3>
+        <ul class="list">
+          <li>Flourishing at Work & Life — using TAM for self-insight</li>
+          <li>Leadership & the Unconscious — resistance & hidden dynamics</li>
+          <li>Embodiment & Presence — the body and influence</li>
+          <li>Resonances & Dissonances — enlivening the role-self axis</li>
+          <li>Exploring the Inner Warrior</li>
+          <li>Exploring the Inner Trickster</li>
+          <li>Befriending Your Inner Critic</li>
+        </ul>
+      </article>
+
+      <!-- Labs -->
+      <article class="card">
+        <div class="kicker" style="color:var(--purple)">Micro / Mini-Labs</div>
+        <h3>2–3 days · In-person · With guest practitioners</h3>
+        <ul class="list">
+          <li>Men & Masculinity in India — a retreat</li>
+          <li>The Layers of Desire</li>
+          <li>Mirrors & Shadows — The Symbols Lab</li>
+          <li>Flourishing as Practice — body · mind · spirit</li>
+          <li>Digital Detox</li>
+          <li>Explorations in Legacy</li>
+        </ul>
+      </article>
+    </div>
+
+    <!-- Circles Row -->
+    <div class="grid" style="margin-top:18px">
+      <article class="panel">
+        <div class="kicker" style="color:var(--tealBand)">Ongoing Circles (virtual · monthly · year-long)</div>
+        <h3>Continuity that matures learning into practice</h3>
+        <ul class="list">
+          <li>The Dream Study Circle</li>
+          <li>Vertical Growth Practice Circle — disciplined reflection</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Join / RSVP -->
+  <section id="join" class="wrap" style="padding:8px 0 28px">
+    <h2>Join · RSVP</h2>
+    <p class="sub">Beginning <strong>January 2026</strong>. Free. Limited seats.</p>
+    <div class="grid cols-3" style="margin-top:10px">
+      <div class="panel">
+        <div class="kicker">RSVP</div>
+        <p><strong>Register for the Jan webinar</strong> using the link below. You’ll receive the Zoom details and a short reflection prompt by email.</p>
+        <p><a class="button" aria-label="RSVP via email" href="mailto:vistasconsultingindia@gmail.com?subject=RSVP%20-%20LIFE%20Launch&body=Name%3A%0AOrganisation%3A%0APhone%3A%0AInterested%20in%3A%20Webinars%20%7C%20Workshops%20%7C%20Labs%20%7C%20Circles%0A">RSVP via Email</a></p>
+        <p class="muted" style="font-size:.9rem">Place your Eventbrite / Google Form / Typeform link here.</p>
+      </div>
+      <div class="panel">
+        <div class="kicker">Mailing list</div>
+        <p>Get monthly updates on upcoming webinars, workshops, and labs — plus reflective notes from the LIFE journal.</p>
+        <p><a class="button" style="background:var(--teal);" href="mailto:vistasconsultingindia@gmail.com?subject=Subscribe%20-%20LIFE%20Updates">Subscribe</a></p>
+      </div>
+      <div class="panel">
+        <div class="kicker">For organisations</div>
+        <p>Bring LIFE to your context: leadership labs, systems-psychodynamic consultations, and bespoke journeys.</p>
+        <p><a class="button" style="background:transparent; color:var(--ink); border:1px solid rgba(15,42,42,.2)" href="mailto:vistasconsultingindia@gmail.com?subject=Bring%20LIFE%20to%20our%20organisation">Start a conversation</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Journal / Reflections -->
+  <section id="journal" class="wrap" style="padding:8px 0 40px">
+    <h2>Reflections</h2>
+    <div class="grid cols-3" style="margin-top:10px">
+      <article class="card">
+        <div class="kicker">Essay</div>
+        <h3>Learning as a Shared Act of Awareness</h3>
+        <p class="muted">On the shift from optimisation of the self to cultivation of the between.</p>
+        <p><a href="#" class="open-wip">Read →</a></p>
+      </article>
+      <article class="card">
+        <div class="kicker">Notebook</div>
+        <h3>Desire, Boundaries, and Leadership</h3>
+        <p class="muted">A short note on authority, containment, and the courage to stay in role.</p>
+        <p><a href="#" class="open-wip">Read →</a></p>
+      </article>
+      <article class="card">
+        <div class="kicker">Practice</div>
+        <h3>A 7-minute Arrival</h3>
+        <p class="muted">A quiet exercise to begin any meeting with coherence and breath.</p>
+        <p><a href="#" class="open-wip">Try →</a></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- WIP Modal -->
+  <div id="wip-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="wip-title">
+    <div class="modal-backdrop" tabindex="-1"></div>
+    <div class="modal-dialog" role="document">
+      <button class="modal-close" aria-label="Close">×</button>
+      <h2 id="wip-title">Work in Progress</h2>
+      <p>This page is work-in-progress, please do visit another time or write in to <a href="mailto:vistasconsultingindia@gmail.com">vistasconsultingindia@gmail.com</a> to be updated.</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="divider" style="margin:0 0 18px"></div>
+      <p style="margin:0; font-weight:600">LIFE — Learning Institution for Flourishing & Emergence</p>
+      <p class="muted" style="margin:.2rem 0 0">© 2025 LIFE. Designed for quiet clarity. • Contact: <a href="mailto:vistasconsultingindia@gmail.com">vistasconsultingindia@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script>
+    (function(){
+      const modal = document.getElementById('wip-modal');
+      if(!modal) return;
+      const open = () => { modal.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden'; };
+      const close = () => { modal.setAttribute('aria-hidden','true'); document.body.style.overflow=''; };
+      document.querySelectorAll('a.open-wip').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(); }));
+      modal.querySelector('.modal-backdrop')?.addEventListener('click', close);
+      modal.querySelector('.modal-close')?.addEventListener('click', close);
+      document.addEventListener('keydown', e => { if(e.key === 'Escape') close(); });
+    })();
+  </script>
+</body>
+</html>
